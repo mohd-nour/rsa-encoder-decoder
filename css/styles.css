@@ -1,190 +1,432 @@
+/* Host Grotesk, SIL Open Font License 1.1: https://github.com/Element-Type/HostGrotesk */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/host-grotesk.woff2') format('woff2');
+}
+
+:root {
+  --red: #E7344A;
+  --deep: #C41F36; /* the red, dark enough for small text */
+  --ink: #1C1C1C;
+  --soft: #5B5F5E;
+  --paper: #F4F5F4;
+  --margin: clamp(20px, 3.9vw, 64px);
+}
+
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
-  font-family: Montserrat;
-  /* background-color: #0B54A0; */
-  background-color: #E7344A;
-}
-
-/* Home Page */
-.title {
-  text-align: center;
-  color: white;
-  padding: 30px 0 30px 0;
-  margin-bottom: 10px;
-}
-
-.center-container {
-  display: flex;
-  flex-direction: row;
-  margin: auto 100px;
-  justify-content: space-around;
-  text-align: center;
-}
-
-.RSA-container h3 {
-  color: white;
-}
-
-.RSA-container {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.45 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  display: flex;
   justify-content: space-between;
-  align-items: center;
-  width: 40%;
+  align-items: end;
+  gap: 24px;
+  height: 56px;
+  padding: 0 var(--margin);
+  font-size: 17px;
+  font-weight: 500;
 }
 
-.message-label {
-  font-size: 12px;
+header > * {
+  white-space: nowrap;
 }
 
-.message-content {
-  background-color: white;
-  border-radius: .5rem;
-  padding: .25rem 1rem 0.1rem;
-  text-align: left;
-  width: 100%;
+header a {
+  text-decoration: none;
 }
 
-.message-input {
-  width: 100%;
-  background-color: white;
-  color: black;
-  font-size: 12px;
-  border: none;
-  outline: none;
-  padding: .25rem .5rem 0;
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
 }
 
-.bit-selection {
-  font-size: 12px;
-  background-color: transparent;
-  color: white;
-  display: flex;
-  box-sizing: border-box;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  height: 50px;
-  border-radius: .5rem;
+a:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
 }
 
-.vl {
-  justify-self: center;
-  margin: auto;
-  width: 1px;
-  height: 430px;
-  background-color: white;
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(360px, 440px) 1fr;
+  column-gap: clamp(32px, 6vw, 110px);
+  padding: 0 var(--margin);
 }
 
-.radio-button {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  text-align: center;
-  align-items: center;
-  height: 40px;
-  margin: 0 40px;
+.stage {
+  position: sticky;
+  top: 0;
+  grid-area: 1 / 2;
+  height: calc(100vh - 56px);
+  height: calc(100svh - 56px);
+  margin-right: calc(var(--margin) * -0.5);
 }
 
-.button {
-  background-color: transparent;
-  border: 2px white solid;
-  color: white;
-  padding: 0.68rem;
-  /* margin: 0.5rem; */
-  border-radius: 0.5rem;
-  transition: 0.3s;
-}
-
-.button:hover {
-  background-color: white;
-  color: #E7344A;
-  transition: 0.3s;
-}
-
-/* Wave Animations */
-.wave {
+.stage canvas {
   position: absolute;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 100px;
-  background: url("../images/wave.png");
-  background-size: 1000px 100px;
+  height: 100%;
 }
 
-.wave1 {
-  animation: animate 20s linear infinite;
-  z-index: 10;
-  opacity: 0.6;
-  animation-delay: 0s;
-  bottom: 0;
+section {
+  grid-area: 1 / 1;
+  align-self: center;
+  padding: 40px 0 72px;
 }
 
-.wave2 {
-  animation: animate2 10s linear infinite;
-  z-index: 9;
-  opacity: 0.5;
-  animation-delay: -5s;
-  bottom: 5px;
+h1 {
+  margin-left: -0.04em;
+  font-weight: 400;
+  font-size: clamp(42px, 4.7vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
-.wave3 {
-  animation: animate4 10s linear infinite;
-  z-index: 8;
-  opacity: 0.3;
-  animation-delay: -2s;
-  bottom: 10px;
+h1 + p {
+  margin-top: 20px;
+  text-wrap: pretty;
 }
 
-.wave4 {
-  animation: animate4 20s linear infinite;
-  z-index: 7;
-  opacity: 0.1;
-  animation-delay: -5s;
-  bottom: 15px;
+h2,
+label {
+  display: block;
+  margin-top: 36px;
+  color: var(--soft);
+  font-weight: 500;
+  font-size: 16px;
 }
 
-@keyframes animate {
-  0% {
-    background-position-x: 0;
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 6px 0 10px;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: 500 22px/1.35 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  outline: none;
+}
+
+textarea {
+  overflow: hidden;
+  resize: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 1.5px var(--red);
+}
+
+button {
+  height: 48px;
+  margin-top: 28px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--deep);
+  color: #fff;
+  font: 500 17px 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #A9182D;
+}
+
+button:active {
+  translate: 0 1px;
+}
+
+button:disabled {
+  background: #D9DCDA;
+  color: var(--soft);
+  cursor: default;
+}
+
+.quiet {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink);
+}
+
+.quiet:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 24px;
+}
+
+#room {
+  min-height: 1.5em;
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.problem,
+#room.over {
+  margin-top: 12px;
+  color: var(--deep);
+  font-size: 16px;
+}
+
+#room.over {
+  margin-top: 6px;
+}
+
+#write h2 {
+  margin-top: 26px;
+}
+
+/* A secret has up to 617 digits. The space for it is always there, so nothing jumps. */
+.digits {
+  min-height: 16.2em;
+  margin-top: 6px;
+  color: var(--deep);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#write button {
+  margin-top: 6px;
+}
+
+#sign-up {
+  margin: 0 0 18px;
+}
+
+#sign-up label {
+  margin-top: 0;
+}
+
+#sign-up div {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ink);
+}
+
+.check input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.check .seal {
+  width: 44px;
+  height: 44px;
+}
+
+.check input:not(:checked) ~ .seal {
+  opacity: 0.25;
+}
+
+.seal {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+.number {
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+#backup {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+  font-size: 16px;
+}
+
+#backup p,
+#backup ul {
+  margin-top: 10px;
+}
+
+#backup ul {
+  padding-left: 1.2em;
+}
+
+#backup li {
+  margin-top: 4px;
+}
+
+#backup #backup-code {
+  min-height: 1.45em;
+  margin-top: 18px;
+  font-size: clamp(12.5px, 4.1vw, 16.5px);
+}
+
+#backup button {
+  margin-top: 12px;
+}
+
+#backup .never {
+  color: var(--deep);
+}
+
+#code {
+  font-variant-numeric: tabular-nums;
+}
+
+#own-number {
+  margin-top: 28px;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+#from {
+  display: flex;
+  gap: 14px;
+  margin: 28px 0 24px;
+  padding-top: 20px;
+  border-top: 1.5px solid var(--ink);
+  font-size: 16px;
+}
+
+#from h2 {
+  margin: 0 0 2px;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+#from .number {
+  margin-top: 8px;
+}
+
+#from button {
+  height: 42px;
+  margin-top: 12px;
+}
+
+#from.alarm {
+  border-color: var(--red);
+}
+
+#from.alarm h2 {
+  color: var(--deep);
+}
+
+#write h1 {
+  font-size: clamp(38px, 3.9vw, 60px);
+}
+
+#count,
+#after {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+#open h1 {
+  min-height: 1.1em;
+  margin-top: 12px;
+  white-space: pre-wrap;
+  text-wrap: balance;
+}
+
+#open h1.long {
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+#open a,
+#closed a {
+  display: inline-block;
+  margin-top: 28px;
+}
+
+noscript {
+  padding: 0 var(--margin) 40px;
+}
+
+@media (max-width: 860px) {
+  main {
+    display: block;
   }
 
-  100% {
-    background-position-x: 1000px;
-  }
-}
-
-@keyframes animate2 {
-  0% {
-    background-position-x: 0;
+  .stage {
+    position: relative;
+    height: min(calc(100vw - 8px), 52svh);
+    margin: 4px calc(var(--margin) * -1) 0;
   }
 
-  100% {
-    background-position-x: -1000px;
-  }
-}
-
-@keyframes animate3 {
-  0% {
-    background-position-x: 0;
+  section {
+    max-width: 560px;
+    padding: 12px 0 48px;
   }
 
-  100% {
-    background-position-x: -1000px;
-  }
-}
-
-@keyframes animate4 {
-  0% {
-    background-position-x: 0;
-  }
-
-  100% {
-    background-position-x: -1000px;
+  h1 {
+    font-size: clamp(38px, 11vw, 56px);
   }
 }

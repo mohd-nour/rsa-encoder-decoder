@@ -1,104 +1,132 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
-  <title>RSA Encoder</title>
-
-  <!-- BigInteger Library -->
-  <script src="https://peterolson.github.io/BigInteger.js/BigInteger.min.js"></script>
-
-  <!-- RSA Favicon -->
-  <link rel="shortcut icon" href="images/favicon.ico">
-
-  <!-- jQueryCDN -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;900&family=Ubuntu&display=swap" rel="stylesheet">
-
-  <!-- CSS Stylesheet -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSA Encoder & Decoder</title>
+  <meta name="description" content="Send a message that only one person can open. Every key draws its own figure.">
+  <meta name="theme-color" content="#F4F5F4">
+  <!-- Links on this page can hold a secret. Never tell another site about them. -->
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/rsa.js"></script>
+  <script defer src="js/code.js"></script>
+  <script defer src="js/letter.js"></script>
+  <script defer src="js/figure.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 
 <body>
-  <div class="title">
-    <h1>Welcome to the RSA Encoder</h1>
-    <h3>Select your parameters and input a text.</h3>
-  </div>
-  <div class="bit-selection">
-    <div class="radio-button">
-      <label>1024 bits</label>
-      <input type="radio" name="e-choice" value="1024" id="" required>
+  <header>
+    <a class="name" href="#">RSA Encoder & Decoder</a>
+    <a id="corner" href="#new" hidden></a>
+  </header>
+
+  <main>
+    <div class="stage" id="stage" role="img" aria-label="A circle crossed by hundreds of red lines">
+      <canvas></canvas>
+      <canvas></canvas>
     </div>
 
-    <div class="radio-button">
-      <label>2048 bits</label>
-      <input type="radio" name="e-choice" value="2048" id="" required>
-    </div>
-  </div>
-  <div class="center-container">
-
-    <form class="RSA-container" id="encryptForm">
-      <h3>Encryption</h3>
-      <div class="message-content">
-        <label for="" class="message-label">Message</label>
-        <textarea id="message" name="message" rows="5" cols="0" class="message-input" required></textarea>
-      </div>
-      <div>
-        <button id="Encrypt" class="button" type="button" name="button">Encrypt</button>
-      </div>
-      <div class="message-content">
-        <label for="" class="message-label">Cipher Text</label>
-        <textarea id="encryption" name="encryption" rows="5" cols="0" class="message-input" disabled></textarea>
-      </div>
-    </form>
-
-    <div class="vl"></div>
-
-    <form class="RSA-container" id="decryptForm">
-      <h3>Decryption</h3>
-      <!-- <div class="bit-selection">
-        <div class="radio-button">
-          <label for="sa">1024 bits</label>
-          <input type="radio" name="d-choice" value="1024" id="" required>
+    <section id="make" hidden>
+      <h1></h1>
+      <p></p>
+      <form>
+        <label for="owner">Your name</label>
+        <input id="owner" name="owner" maxlength="40" autocomplete="given-name" required>
+        <div id="code-part">
+          <label for="code">Your backup code</label>
+          <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
         </div>
-
-        <div class="radio-button">
-          <label for="a">2048 bits</label>
-          <input type="radio" name="d-choice" value="2048" id="" required>
+        <p class="problem" role="alert"></p>
+        <div class="actions">
+          <button type="submit"></button>
+          <a id="switch" href="#restore"></a>
         </div>
-      </div> -->
-      <div class="message-content">
-        <label for="" class="message-label">Message</label>
-        <textarea id="cipherText" name="cipherText" rows="5" cols="0" class="message-input" required></textarea>
-      </div>
-      <div>
-        <button id="Decrypt" class="button" type="button" name="button">Decrypt</button>
-      </div>
-      <div class="message-content">
-        <label for="" class="message-label">Plain Text</label>
-        <textarea id="decryption" name="decryption" rows="5" cols="0" class="message-input" disabled></textarea>
-      </div>
-    </form>
+      </form>
+    </section>
 
-  </div>
-  <script src="scripts.js" charset="utf-8"></script>
+    <section id="mine" hidden>
+      <h1></h1>
+      <p>Send your link to a friend. Only you can open what they write back.</p>
+      <div class="actions">
+        <button type="button" id="copy-key">Copy my link</button>
+        <a id="try" href="#">Try it on yourself</a>
+      </div>
+      <p id="own-number">Your check number is <span class="number"></span>. It is safe to share: friends can call you and compare it, to be sure a message is yours.</p>
+      <form>
+        <label for="paste">Got a secret? Paste it here</label>
+        <input id="paste" name="paste" autocomplete="off" spellcheck="false" required>
+        <button type="submit" class="quiet">Open it</button>
+      </form>
+      <p class="problem" role="alert"></p>
+      <details id="backup">
+        <summary>Back up your key</summary>
+        <p>Your key is saved in this browser. While you stay in it you don’t need a backup, even if you close the tab or restart. You need the code if you:</p>
+        <ul>
+          <li>clear the browser’s cookies and site data</li>
+          <li>made your key in a private or incognito window</li>
+          <li>change to another browser, phone or computer</li>
+          <li>use an iPhone or Safari, and don’t open this page for a week</li>
+        </ul>
+        <p class="number" id="backup-code"></p>
+        <button type="button" class="quiet" id="copy-code">Copy my backup code</button>
+        <p class="never">Never send it to anyone. Whoever has it can read your messages and sign as you.</p>
+      </details>
+    </section>
+
+    <section id="write" hidden>
+      <h1></h1>
+      <p id="whose"></p>
+      <label for="message">Message</label>
+      <textarea id="message" rows="2" dir="auto"></textarea>
+      <p id="room" role="status"></p>
+      <form id="sign-up">
+        <label for="signer"></label>
+        <div>
+          <input id="signer" name="signer" maxlength="40" autocomplete="given-name" placeholder="Your name" required>
+          <button type="submit" class="quiet">Sign</button>
+        </div>
+      </form>
+      <label class="check" id="sign-row">
+        <input type="checkbox" id="sign" checked>
+        <span></span>
+        <canvas class="seal"></canvas>
+      </label>
+      <button type="button" id="copy-secret" disabled>Copy secret link</button>
+      <h2></h2>
+      <p class="digits" id="secret"></p>
+    </section>
+
+    <section id="open" hidden>
+      <p id="count"></p>
+      <h1 id="opened" dir="auto" aria-live="polite"></h1>
+      <div id="from" aria-live="polite" hidden>
+        <canvas class="seal"></canvas>
+        <div>
+          <h2></h2>
+          <p></p>
+          <p class="number"></p>
+          <button type="button" class="quiet">It matches</button>
+        </div>
+      </div>
+      <p id="after"></p>
+      <a href="#">Back to my key</a>
+    </section>
+
+    <section id="closed" hidden>
+      <h1></h1>
+      <p></p>
+      <div class="actions">
+        <a href="#">Go to my key</a>
+        <a href="#restore">I have a backup code</a>
+      </div>
+    </section>
+  </main>
+  <noscript>This page locks and opens messages in your browser, so it needs JavaScript.</noscript>
 </body>
 
-<section>
-  <div class="wave wave1"></div>
-  <div class="wave wave2"></div>
-  <div class="wave wave3"></div>
-  <div class="wave wave4"></div>
-</section>
-
-
 </html>
-
-<section>
-  <div class="wave wave1"></div>
-  <div class="wave wave2"></div>
-  <div class="wave wave3"></div>
-  <div class="wave wave4"></div>
-</section>
