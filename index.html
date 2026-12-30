@@ -51,7 +51,7 @@
 
     <section id="mine" hidden>
       <h1></h1>
-      <p>Send your link to a friend. Only you can open what they write back.</p>
+      <p>Send your link to a friend, and only you can open what they write back. To write to them, ask for theirs.</p>
       <div class="actions">
         <button type="button" id="copy-key">Copy my link</button>
         <a id="try" href="#">Try it on yourself</a>
@@ -120,10 +120,15 @@
     <section id="closed" hidden>
       <h1></h1>
       <p></p>
-      <div class="actions">
-        <a href="#">Go to my key</a>
+      <div id="elsewhere">
+        <h2>Did a friend send you this?</h2>
+        <p></p>
+        <button type="button" id="answer"></button>
+        <h2>Is it your own key?</h2>
+        <p>It only works in the browser where you made it. Chat apps often open links in a browser of their own, so copy the link into yours, or bring your key here.</p>
         <a href="#restore">I have a backup code</a>
       </div>
+      <a href="#" id="home"></a>
     </section>
   </main>
   <noscript>This page locks and opens messages in your browser, so it needs JavaScript.</noscript>

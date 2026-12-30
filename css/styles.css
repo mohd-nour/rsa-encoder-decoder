@@ -400,6 +400,24 @@ summary:focus-visible {
   letter-spacing: -0.025em;
 }
 
+#elsewhere h2 {
+  margin-top: 28px;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+#elsewhere p {
+  margin-top: 6px;
+}
+
+#elsewhere button {
+  margin-top: 16px;
+}
+
+#elsewhere a {
+  margin-top: 12px;
+}
+
 #open a,
 #closed a {
   display: inline-block;
@@ -419,6 +437,11 @@ noscript {
     position: relative;
     height: min(calc(100vw - 8px), 52svh);
     margin: 4px calc(var(--margin) * -1) 0;
+  }
+
+  /* What to do next matters more here than the figure. */
+  main:has(#closed:not([hidden])) .stage {
+    height: 30svh;
   }
 
   section {

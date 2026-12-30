@@ -249,6 +249,13 @@
     link.href = href;
   }
 
+  // A new name for a button, also when it still says “Copied”.
+  function rename(button, text) {
+    clearTimeout(button.timer);
+    delete button.dataset.text;
+    button.textContent = text;
+  }
+
   async function copy(button, text, done) {
     const before = button.dataset.text || button.textContent;
     button.dataset.text = before;
@@ -302,15 +309,17 @@
     showKey(key);
   }
 
+  const isOwn = ({ n }) => keys.all().some((key) => key.n === n);
+
   function showWrite(key) {
     friend = key;
-    const own = keys.all().some(({ n }) => n === key.n);
+    const own = isOwn(key);
     const view = show('write');
     view.querySelector('h1').textContent = own ? 'Write to yourself' : `Write to ${key.name}`;
     const stranger = !own && friends.all().some((other) => sameName(other.name, key.name) && other.n !== key.n);
     find('#whose').classList.toggle('problem', stranger);
     find('#whose').textContent = own
-      ? 'This is what your friends see. Type something, then open the link you get.'
+      ? 'This is what a friend sees with your link. Only you can open what you write here.'
       : stranger
       ? `This is not the key you know as ${key.name}’s. Call ${key.name} before you write anything here.`
       : `This figure is ${key.name}’s key. Only ${key.name} can open what you write here.`;
@@ -327,6 +336,8 @@
   // With a key of your own you can sign. Without one, your name is enough to make it.
   function showSigning() {
     const [mine] = keys.all();
+    // A message to yourself opens right here. A link to it would be no use to a friend.
+    rename(find('#copy-secret'), isOwn(friend) ? 'Open it' : 'Copy secret link');
     find('#sign-up').hidden = !!mine;
     find('#sign-row').hidden = !mine;
     find('#sign-up label').textContent = `Sign it, so ${friend.name} knows who wrote it`;
@@ -337,12 +348,18 @@
 
   const signer = () => (find('#sign').checked ? keys.all()[0] : undefined);
 
-  function showClosed(title, text) {
+  function showClosed(title, text, elsewhere = false) {
     const view = show('closed');
     view.querySelector('h1').textContent = title;
     view.querySelector('p').textContent = text;
-    view.querySelector('a').textContent = keys.all().length ? 'Go to my key' : 'Make a key';
-    view.querySelector('a + a').hidden = !waiting;
+    const [mine] = keys.all();
+    find('#home').textContent = mine ? 'Go to my key' : 'Make a key';
+    find('#home').hidden = elsewhere && !mine;
+    find('#elsewhere').hidden = !elsewhere;
+    find('#elsewhere p').textContent = mine
+      ? 'Send them your link and ask them to write it again. What they lock with it opens here.'
+      : 'Make a key and send them your link. What they lock with it opens here.';
+    rename(find('#answer'), mine ? 'Copy my link' : 'Make a key');
     corner('', '#');
     clearWalk();
   }
@@ -507,7 +524,7 @@
       }
       if (now !== visit) return;
       waiting = location.hash;
-      showClosed('Not for this browser', 'This message was locked with a key that is not in this browser. If it is yours, your backup code brings it back.');
+      showClosed('Locked for another key', 'This browser doesn’t have the key that opens it.', true);
       return showKey(null);
     }
     if (address.has('key')) {
@@ -561,8 +578,12 @@
     follow();
   });
 
-  find('#copy-key').addEventListener('click', (event) => {
-    copy(event.currentTarget, page() + keyLink(keys.all()[0]), 'Copied');
+  const copyKey = ({ currentTarget }) => copy(currentTarget, page() + keyLink(keys.all()[0]), 'Copied');
+  find('#copy-key').addEventListener('click', copyKey);
+  find('#answer').addEventListener('click', (event) => {
+    if (keys.all().length) return copyKey(event);
+    history.pushState(null, '', page());
+    follow();
   });
 
   // The code is only on the page while this is open, so a picture of your figure never shows it.
@@ -574,7 +595,8 @@
 
   find('#copy-secret').addEventListener('click', async ({ currentTarget }) => {
     await locked;
-    copy(currentTarget, await link(), 'Copied');
+    if (isOwn(friend)) location.hash = (await link()).split('#')[1];
+    else copy(currentTarget, await link(), 'Copied');
   });
   for (const part of ['#message', '#sign']) find(part).addEventListener('input', () => (locked = lock()));
 
